@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analog Clock</title>
+
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f0f0;
+            margin: 0;
+            /* border: 10px solid red; */
+            
+        }
+        .clock {
+            width: 300px;
+            height: 300px;
+            border: 10px solid black;
+            border-radius: 50%;
+            position: relative;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            background: white;
+        } 
+        .clock-face {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform: translateY(-3px);
+            justify-content: center;
+            align-items: center;
+            display: flex;
+        }
+        .hand {
+            width: 50%;
+            height: 6px;
+            background: black;
+            position: absolute;
+            top: 50%;
+            transform-origin: 100%;
+            transform: rotate(90deg);
+            transition: all 0.05s cubic-bezier(0.68, 0.55, 0.265, 1.55);
+            z-index: 5;
+            right: 50%;
+        }
+        .hour-hand {
+            height: 4%;
+        }
+        .min-hand {
+            height: 2%;
+            border-radius: 30%;
+            
+        }
+        .second-hand {
+            height: 2px;
+            background: red;
+           
+        }
+        .dot {
+            width: 10%;
+            height: 10%;
+            border-radius: 50%;
+            background: blue;
+            z-index: 10;
+            position: absolute;
+        }
+        .num {
+            position: absolute;
+            font-size: 2rem;
+            z-index: 11;
+            /* border: 1px solid black; */
+            }
+        .num12 {
+            top: 3%;
+            
+        }
+        .num6{
+            bottom: 3%;
+        }
+        .num3 {
+            right: 3%;
+        }
+        .num9 {
+            left: 3%;
+        }
+        .num1 {top:5% ; right: 25%;}
+        .num2 {top: 21% ; right: 7%;}
+        .num11 {top:5% ; left: 25%;}
+        .num10 {top: 21% ; left: 7%;}
+        .num4 {bottom: 21% ; right: 7%;}
+        .num5 {bottom: 5% ; right: 25%;}
+        .num7 {bottom: 5% ; left: 25%;}
+        .num8 {bottom: 21% ; left: 7%;}
+        
+        .shownum {
+            position: relative;
+            height: 50px;
+            width: 200px;
+            margin-left: 1rem;
+            top: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial', sans-serif;
+            font-size: 1.5rem;
+            background-color: black;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        
+
+
+    </style>
+</head>
+<body>
+    <div class="clock">
+        <div class="clock-face">
+            <div class="dot"></div>
+            
+            <div class="num num1">1</div>
+            <div class="num num2">2</div>
+            <div class="num num3">3</div>
+            <div class="num num4">4</div>
+            <div class="num num5">5</div>
+            <div class="num num6">6</div>
+            <div class="num num7">7</div>
+            <div class="num num8">8</div>
+            <div class="num num9">9</div>
+            <div class="num num10">10</div>
+            <div class="num num11">11</div>
+            <div class="num num12">12</div>
+            <div class="num num12-1"></div>
+            <div class="num num12-2"></div>
+            <div class="num num12-3"></div>
+            <div class="num num12-4"></div>
+            <div class="hand hour-hand" id="hour"></div>
+            <div class="hand min-hand" id="min"></div>
+            <div class="hand second-hand" id="sec"></div>
+        </div>
+    </div>
+
+    <script>
+        function Clock () {
+        const time = new Date();
+        console.log(time);
+        const seconds = time.getSeconds();
+        // console.log(seconds);
+        const minutes = time.getMinutes();
+        // console.log(minutes);
+        const hours = time.getHours();
+        // console.log(hours);
+        const secdeg = ((seconds / 60) * 360) + 90;
+        console.log(secdeg);
+        const mindeg = ((minutes / 60) * 360) + 90;
+        const hdeg = ((hours / 12) * 360) + 90;
+
+        const gethours = time.getHours();
+        const getminutes = time.getMinutes();
+        const getseconds = time.getSeconds();
+
+        document.getElementById("sec").style.transform = `rotate(${secdeg}deg)`;
+        document.getElementById("min").style.transform = `rotate(${mindeg}deg)`;
+        document.getElementById("hour").style.transform = `rotate(${hdeg}deg)`;
+        document.getElementById("gethours").innerHTML = gethours;
+        
+        if (getseconds < 10) {
+            document.getElementById("getseconds").innerHTML = "0" + getseconds;
+        } else {
+        document.getElementById("getseconds").innerHTML = getseconds;
+        }
+        if (getminutes < 10) {
+            document.getElementById("getminutes").innerHTML = "0" + getminutes;
+        } else { document.getElementById("getminutes").innerHTML = getminutes;
+        }
+    }
+        setInterval(Clock, 1000);
+        Clock();
+    </script>
+    <div class="shownum">
+        <h2 id="gethours"></h2>
+        <h2>:</h2>
+        <h2 id="getminutes"></h2>
+        <h2>:</h2>
+        <h2 id="getseconds"></h2>
+    </div>
+    
+</body>
+</html>
